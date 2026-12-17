@@ -55,6 +55,8 @@ Mỗi bài tự hiển thị kết quả thật khi chạy, không viết sẵn 
 
 ## Kết quả và kiểm tra
 
+**Đã kiểm tra: 6/6 notebook, 40 bài, 52 cell code chạy thành công.** [Bảng kiểm tra và thời gian thực tế](docs/KIEM_TRA_CHAY.md) · [Lần chạy thành công](https://github.com/nvhlovewho-bit/ThucHanh_HocMay_HUIT/actions/runs/49966078843).
+
 Mỗi tuần tạo `outputs/tuanN/` chứa bảng CSV, dự đoán, ảnh PNG và mô hình/Q-table nếu phù hợp. Cell cuối tạo `outputs/tuanN_ket_qua.zip`. Trên Colab, mở Files → tìm ZIP → chuột phải Download. Kết quả runtime Colab là tạm thời, tải trước khi ngắt.
 
 GitHub Actions thực thi từng notebook trong **kernel sạch**, kiểm tra cấu trúc, cú pháp, đủ 40 mục và không có cell lỗi. Trạng thái thực tế xem [Actions](https://github.com/nvhlovewho-bit/ThucHanh_HocMay_HUIT/actions). Mỗi job lưu notebook đã chạy cùng các bảng/hình trong artifact `Colab-week-N-executed` (30 ngày). Notebook nguồn giữ gọn không có output; mở artifact nếu cần xem kết quả đã thực thi.
