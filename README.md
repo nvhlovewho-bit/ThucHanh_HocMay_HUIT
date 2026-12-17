@@ -35,7 +35,7 @@ Nếu chưa có lệnh jupyter, cài thêm `notebook` hoặc mở bằng VS Code
 
 ## Dữ liệu và những điểm cần hiểu đúng
 
-- **Boston Housing:** giữ đúng dataset đề, tải OpenML ID 531 thay `load_boston` đã bị gỡ. 506 mẫu, 13 biến, MEDV nghìn USD. Dữ liệu lịch sử chỉ dùng tái hiện bài tập; cần đọc giới hạn và biến nhạy cảm trong tài liệu scikit-learn.
+- **Boston Housing:** giữ đúng dataset đề, tải OpenML ID 531 (parser liac-arff để tương thích pandas mới) thay `load_boston` đã bị gỡ. 506 mẫu, 13 biến, MEDV nghìn USD. Dữ liệu lịch sử chỉ dùng tái hiện bài tập; cần đọc giới hạn và biến nhạy cảm trong tài liệu scikit-learn.
 - **Diabetes hồi quy:** dùng `load_diabetes` ở tuần 1. Đích liên tục đo tiến triển bệnh.
 - **Diabetes phân lớp:** tuần 3 dùng Pima OpenML ID 37 theo quyền chọn nguồn khác của đề. Không biến nhãn tiến triển thành nhãn có/không mắc bệnh. Một số chỉ số sinh lý 0 được xem là thiếu và impute trong train.
 - **Spam:** UCI SMS Spam Collection là SMS tiếng Anh, được dùng như bộ Spam Collection đề cho phép; không gọi là email tiếng Việt. Bỏ tin trùng và nhãn mâu thuẫn trước chia.
