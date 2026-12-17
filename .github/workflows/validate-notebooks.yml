@@ -1,0 +1,53 @@
+name: Validate all Colab notebooks
+on:
+  push:
+    paths:
+      - 'notebooks/**'
+      - 'scripts/**'
+      - 'requirements.txt'
+      - '.github/workflows/validate-notebooks.yml'
+  pull_request:
+    paths:
+      - 'notebooks/**'
+      - 'scripts/**'
+      - 'requirements.txt'
+      - '.github/workflows/validate-notebooks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  execute:
+    name: Execute week ${{ matrix.week }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        week: [1, 2, 3, 4, 5, 6]
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Validate and execute in a fresh kernel
+        run: python scripts/validate_notebooks.py --week ${{ matrix.week }}
+      - name: Retain executed notebooks and outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Colab-week-${{ matrix.week }}-executed
+          path: |
+            executed/
+            outputs/
+          if-no-files-found: warn
+          retention-days: 30
